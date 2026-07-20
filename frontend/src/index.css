@@ -1,0 +1,757 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   Neo-Brutalist / Comic Book / Pop Art — Design System
+   ============================================================ */
+
+:root {
+  /* Core Palette */
+  --color-bg: #FFFEF5;
+  --color-text: #1a1a1a;
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  /* Accent Colors */
+  --color-red: #FF3333;
+  --color-yellow: #FFD700;
+  --color-blue: #4169E1;
+  --color-green: #00C853;
+  --color-pink: #FF6B9D;
+  --color-orange: #FF8C42;
+  --color-purple: #7C4DFF;
+
+  /* Brutalist Tokens */
+  --border-width: 3px;
+  --border-color: #000000;
+  --shadow-offset: 5px;
+  --shadow-hard: 5px 5px 0px 0px #000;
+  --shadow-hard-lg: 8px 8px 0px 0px #000;
+  --shadow-hard-sm: 3px 3px 0px 0px #000;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-full: 9999px;
+}
+
+/* ---- Global Base ---- */
+html {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Space Grotesk', 'Outfit', system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  /* Subtle diagonal lines pattern */
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(0,0,0,0.015) 10px,
+      rgba(0,0,0,0.015) 11px
+    );
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+}
+
+/* ---- Halftone Decorative Background ---- */
+.halftone-bg {
+  position: relative;
+}
+.halftone-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: radial-gradient(circle, #000 1px, transparent 1px);
+  background-size: 12px 12px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================================
+   CARD — Brutalist Card Component
+   ============================================================ */
+.brutal-card {
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 24px;
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.brutal-card:hover {
+  transform: translate(-6px, -6px) scale(1.02);
+  box-shadow: 8px 8px 0px 0px #000;
+}
+
+.brutal-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #000;
+}
+
+/* Static card — no hover transforms */
+.brutal-card-static {
+  background-color: var(--color-white);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 24px;
+  position: relative;
+}
+
+/* ============================================================
+   NAVIGATION — Top Nav Bar
+   ============================================================ */
+.brutal-nav {
+  background: var(--color-yellow);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 20px;
+  gap: 12px;
+  box-shadow: var(--shadow-hard);
+}
+
+/* ============================================================
+   BUTTONS — Chunky Comic Buttons
+   ============================================================ */
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: var(--border-width) solid var(--border-color);
+  background-color: var(--color-red);
+  color: var(--color-white);
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.brutal-btn:hover:not(:disabled) {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-hard-lg);
+  animation: brutal-pulse 1s infinite alternate;
+}
+
+@keyframes brutal-pulse {
+  0% { transform: scale(1) translate(-3px, -3px) rotate(0deg); }
+  50% { transform: scale(1.02) translate(-3px, -3px) rotate(-1deg); }
+  100% { transform: scale(0.98) translate(-3px, -3px) rotate(1deg); }
+}
+
+.brutal-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px 0px #000;
+}
+
+.brutal-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Button Variants */
+.brutal-btn-white {
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+.brutal-btn-yellow {
+  background-color: var(--color-yellow);
+  color: var(--color-black);
+}
+
+.brutal-btn-blue {
+  background-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+.brutal-btn-green {
+  background-color: var(--color-green);
+  color: var(--color-black);
+}
+
+.brutal-btn-outline {
+  background-color: transparent;
+  color: var(--color-black);
+}
+
+.brutal-btn-danger {
+  background-color: #FF3333;
+  color: var(--color-white);
+}
+
+.brutal-btn-small {
+  padding: 8px 16px;
+  font-size: 13px;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+/* ============================================================
+   BADGES — Comic Pop-Art Badges
+   ============================================================ */
+.brutal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-full);
+  box-shadow: 2px 2px 0px 0px #000;
+}
+
+.brutal-badge-yellow {
+  background-color: var(--color-yellow);
+  color: var(--color-black);
+}
+
+.brutal-badge-red {
+  background-color: var(--color-red);
+  color: var(--color-white);
+}
+
+.brutal-badge-green {
+  background-color: var(--color-green);
+  color: var(--color-black);
+}
+
+.brutal-badge-blue {
+  background-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+.brutal-badge-offline {
+  background-color: #e0e0e0;
+  color: #666;
+}
+
+/* ============================================================
+   INPUTS — Brutalist Form Fields
+   ============================================================ */
+.brutal-input {
+  width: 100%;
+  padding: 10px 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hard-sm);
+  background: var(--color-white);
+  color: var(--color-black);
+  outline: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.brutal-input:focus {
+  box-shadow: var(--shadow-hard);
+  transform: translate(-1px, -1px);
+}
+
+.brutal-input::placeholder {
+  color: #aaa;
+}
+
+/* ============================================================
+   STAT BOXES — Comic-style metric displays
+   ============================================================ */
+.brutal-stat {
+  background: var(--color-white);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+
+.brutal-stat:hover {
+  transform: translate(-2px, -2px);
+}
+
+.brutal-stat-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--color-black);
+  line-height: 1;
+}
+
+.brutal-stat-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #666;
+  margin-top: 8px;
+}
+
+/* ============================================================
+   PROGRESS BAR — Chunky Progress
+   ============================================================ */
+.brutal-progress {
+  width: 100%;
+  height: 16px;
+  background: #f0f0f0;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.brutal-progress-bar {
+  height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-yellow),
+    var(--color-yellow) 10px,
+    var(--color-orange) 10px,
+    var(--color-orange) 20px
+  );
+  transition: width 0.5s ease;
+}
+
+/* ============================================================
+   SPEECH BUBBLES — Comic-style callouts
+   ============================================================ */
+.speech-bubble {
+  position: relative;
+  background: var(--color-white);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-hard);
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 24px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 16px 12px 0 12px;
+  border-color: var(--color-black) transparent transparent transparent;
+}
+
+/* ============================================================
+   ANIMATIONS — Playful comic-style animations
+   ============================================================ */
+@keyframes brutal-bounce-in {
+  0% { opacity: 0; transform: translateY(30px) scale(0.9) rotate(-2deg); }
+  60% { transform: translateY(-5px) scale(1.02) rotate(0.5deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
+
+@keyframes brutal-pop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes brutal-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes brutal-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes brutal-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes comic-pow {
+  0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+  50% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes stripe-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 28px 0; }
+}
+
+.brutal-animate-in {
+  animation: brutal-bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+}
+
+.brutal-float {
+  animation: brutal-float 3s ease-in-out infinite;
+}
+
+.brutal-wiggle {
+  animation: brutal-wiggle 2s ease-in-out infinite;
+}
+
+.brutal-pulse {
+  animation: brutal-pulse 2s ease-in-out infinite;
+}
+
+.brutal-pop {
+  animation: brutal-pop-in 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes brutal-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.02) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+/* Stagger Delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+
+/* ============================================================
+   FILTER BUTTONS — Toggle style filters
+   ============================================================ */
+.brutal-filter-btn {
+  padding: 8px 18px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-transform: capitalize;
+  background: var(--color-white);
+  color: var(--color-black);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.brutal-filter-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-hard);
+}
+
+.brutal-filter-btn.active {
+  background: var(--color-black);
+  color: var(--color-white);
+  box-shadow: 2px 2px 0px 0px var(--color-yellow);
+}
+
+/* ============================================================
+   TABLES/LIST ITEMS — Bordered row style
+   ============================================================ */
+.brutal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 3px 3px 0px 0px #000;
+}
+
+.brutal-row:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px 0px #000;
+  background: var(--color-yellow);
+}
+
+/* ============================================================
+   SCROLLBAR — Comic style
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+  border-left: 2px solid #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-black);
+  border-radius: 0;
+}
+
+/* ============================================================
+   IMAGE GRID CARDS
+   ============================================================ */
+.brutal-image-card {
+  position: relative;
+  overflow: hidden;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard-sm);
+  aspect-ratio: 1;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brutal-image-card:hover {
+  transform: translate(-3px, -3px) rotate(-1deg);
+  box-shadow: var(--shadow-hard-lg);
+}
+
+.brutal-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.brutal-image-card:hover img {
+  transform: scale(1.1);
+}
+
+.brutal-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+}
+
+.brutal-image-card:hover .brutal-image-overlay {
+  opacity: 1;
+}
+
+/* ============================================================
+   SKELETON LOADING — Comic style
+   ============================================================ */
+@keyframes brutal-skeleton {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.brutal-skeleton {
+  background: #e8e8e8;
+  border: 2px solid #ccc;
+  border-radius: var(--radius-sm);
+  background-image: linear-gradient(90deg, #e8e8e8 0px, #f5f5f5 40px, #e8e8e8 80px);
+  background-size: 200px 100%;
+  animation: brutal-skeleton 1.5s ease-in-out infinite;
+}
+
+/* ============================================================
+   RECHARTS OVERRIDES — Make charts brutalist
+   ============================================================ */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #e0e0e0;
+  stroke-width: 2;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--color-yellow) !important;
+  border: 3px solid #000 !important;
+  border-radius: 8px !important;
+  box-shadow: 4px 4px 0px 0px #000 !important;
+  color: #000 !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* ============================================================
+   DROPZONE — Comic Upload Area
+   ============================================================ */
+.brutal-dropzone {
+  border: 3px dashed var(--border-color);
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    rgba(0,0,0,0.02) 10px,
+    rgba(0,0,0,0.02) 11px
+  );
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.brutal-dropzone:hover,
+.brutal-dropzone.active {
+  background: var(--color-yellow);
+  border-style: solid;
+  box-shadow: var(--shadow-hard);
+  transform: translate(-2px, -2px);
+}
+
+/* ============================================================
+   MISC UTILITIES
+   ============================================================ */
+.mono {
+  font-family: 'Space Grotesk', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.comic-shadow {
+  text-shadow: 3px 3px 0px rgba(0,0,0,0.15);
+}
+
+.sticker {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 2px solid #000;
+  border-radius: var(--radius-full);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  box-shadow: 2px 2px 0px 0px #000;
+}
+
+/* ============================================================
+   PAGINATION
+   ============================================================ */
+.brutal-page-btn {
+  padding: 8px 16px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  color: var(--color-black);
+  cursor: pointer;
+  box-shadow: var(--shadow-hard-sm);
+  transition: all 0.15s ease;
+}
+
+.brutal-page-btn:hover:not(:disabled) {
+  background: var(--color-yellow);
+  transform: translate(-1px, -1px);
+}
+
+.brutal-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* KV Row for settings pages */
+.brutal-kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 2px dashed #ccc;
+}
+
+.brutal-kv-row:last-child {
+  border-bottom: none;
+}
+
+.brutal-kv-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+}
+
+.brutal-kv-value {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+/* ============================================================
+   FLOATING COMIC STICKERS — Animated background decorations
+   ============================================================ */
+@keyframes comic-float-y {
+  0%, 100% { transform: var(--base-rotate) translateY(0px); }
+  33% { transform: var(--base-rotate) translateY(-18px) translateX(5px); }
+  66% { transform: var(--base-rotate) translateY(10px) translateX(-5px); }
+}
+
+@keyframes comic-float-complex {
+  0% { transform: var(--base-rotate) translateY(0px) translateX(0px) scale(1); }
+  20% { transform: var(--base-rotate) translateY(-15px) translateX(8px) scale(1.03); }
+  40% { transform: var(--base-rotate) translateY(-8px) translateX(-6px) scale(0.98); }
+  60% { transform: var(--base-rotate) translateY(-20px) translateX(4px) scale(1.02); }
+  80% { transform: var(--base-rotate) translateY(-5px) translateX(-8px) scale(0.97); }
+  100% { transform: var(--base-rotate) translateY(0px) translateX(0px) scale(1); }
+}
+
+.comic-float-element {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.15;
+  filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.15));
+  animation: comic-float-complex 8s ease-in-out infinite;
+  transition: opacity 0.5s ease;
+}
+
+/* Each sticker gets its rotation as a CSS variable for the animation */
+.comic-float-element:nth-child(1) { --base-rotate: rotate(-12deg); animation-duration: 7s; }
+.comic-float-element:nth-child(2) { --base-rotate: rotate(8deg); animation-duration: 9s; }
+.comic-float-element:nth-child(3) { --base-rotate: rotate(20deg); animation-duration: 6s; }
+.comic-float-element:nth-child(4) { --base-rotate: rotate(-8deg); animation-duration: 10s; }
+.comic-float-element:nth-child(5) { --base-rotate: rotate(15deg); animation-duration: 8.5s; }
+.comic-float-element:nth-child(6) { --base-rotate: rotate(-20deg); animation-duration: 7.5s; }
+.comic-float-element:nth-child(7) { --base-rotate: rotate(35deg); animation-duration: 11s; }
+.comic-float-element:nth-child(8) { --base-rotate: rotate(-25deg); animation-duration: 9.5s; }
+
+/* Hover on page container makes stickers slightly more visible */
+.comic-float-element:hover {
+  opacity: 0.3;
+}
+
+/* Responsive: hide some stickers on mobile */
+@media (max-width: 768px) {
+  .comic-float-element:nth-child(n+5) {
+    display: none;
+  }
+  .comic-float-element {
+    opacity: 0.1;
+  }
+}

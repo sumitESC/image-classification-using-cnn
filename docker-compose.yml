@@ -1,0 +1,60 @@
+# ============================================================
+# Docker Compose — Full Stack Deployment
+# ============================================================
+# Usage:
+#   docker-compose up --build        # Build and start
+#   docker-compose up -d             # Start in background
+#   docker-compose down              # Stop all services
+#   docker-compose logs -f backend   # View backend logs
+# ============================================================
+
+services:
+  # ---- Backend: Flask API + TensorFlow ----
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: catdog-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      # Persist database between restarts
+      - ./database:/app/database
+      # Persist uploaded images
+      - ./backend/uploads:/app/backend/uploads
+      # Mount saved model (so you can update without rebuilding)
+      - ./saved_models:/app/saved_models
+      # Mount dataset for the dataset explorer
+      - ./dataset:/app/dataset
+      # Mount metrics for the metrics page
+      - ./static/metrics:/app/static/metrics
+    environment:
+      - FLASK_ENV=production
+      - FLASK_DEBUG=0
+      - FLASK_SECRET_KEY=${FLASK_SECRET_KEY:-production-secret-change-me}
+      - MODEL_PATH=/app/saved_models/cats_dogs_cnn.h5
+      - DATABASE_PATH=/app/database/predictions.db
+      - DATASET_PATH=/app/dataset
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ---- Frontend: React + Nginx ----
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: catdog-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+# Named volumes for data persistence
+volumes:
+  db-data:
+  uploads-data:
